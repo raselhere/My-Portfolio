@@ -2,12 +2,12 @@ import type { ExperienceData } from "@/types"
 
 export const experienceData: ExperienceData[] = [
   {
-    title: "Cheif of Operations",
+    title: "Virtual Assistant",
     company: "MoveoMedia",
     location: "Remote",
     period: "July, 2025 - Present",
     description:
-      "Been Working on Web Development and Automation, Real-State Leads Handling, Business Development, Content handling for the company.",
+      "Been Working on Funnel & Website setup inside GoHighLevel CRM, Web Development and Automation, CRM Pipeline & automation workflow development (GoHighLevel),Calenders, forms, surveys in HighLevel software, Marketing campaign support (Cold Calling, Texting, Email), Real Estate Prospecting, Leads Management, Real-State Leads Handling, Business Development, Content handling for the company.",
     technologies: ["GoHighLevel", "AI Integration", "Web Development", "Automation", "Real-State Leads Handling", "Business Development", "Video Editing"],
   },
   {
