@@ -1,82 +1,169 @@
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { certificatesData } from "@/data/certificates-data"
+import CertificatePreviewButton from "./certificate-preview-button"
 import AnimateInView from "./animate-in-view"
 
+const trainingCertificates = [
+  { title: "Module 1 Training Certificate", image: "/Module 1.png" },
+  { title: "Module 2 Training Certificate (2023)", image: "/Module 2.png" },
+  { title: "Module 3 Training Certificate (2023)", image: "/Module 3.png" },
+]
+
 const Certificates = () => {
+  const ethicalResearch = certificatesData.find((certificate) => certificate.title === "Ethical Research Training")
+  const awards = certificatesData.filter((certificate) => certificate.title !== "Ethical Research Training")
+  const acmAwards = awards.filter((award) => award.issuer === "NSU ACM Student Chapter")
+  const otherAwards = awards.filter((award) => award.issuer !== "NSU ACM Student Chapter")
+
   return (
-    <section
-      id="certificates"
-      className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50 dark:from-gray-800 dark:to-gray-900"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimateInView className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold gradient-text">Certificates & Awards</h2>
-          <div className="mt-2 h-1 w-20 gradient-bg mx-auto"></div>
+    <section id="certificates" className="bg-white py-20 dark:bg-slate-900 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <AnimateInView className="mb-12 max-w-2xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">Recognition</p>
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+            Certificates & awards
+          </h2>
+          <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
+            Awards and training certificates recognizing professional contributions and continued learning.
+          </p>
         </AnimateInView>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {certificatesData.map((certificate, index) => (
-            <AnimateInView key={index} animation="fade-up" delay={index * 100}>
-              <Card className="h-full transition-all duration-300 hover:shadow-lg hover:border-primary gradient-border">
-                <CardContent className="p-6">
-                  <div className="flex flex-col h-full">
-                    {certificate.image && (
-                      <img
-                        src={certificate.image}
-                        alt={`${certificate.title} certificate`}
-                        className="w-full h-48 object-contain rounded-lg mb-4"
-                      />
-                    )}
-                    {certificate.date && (
-                      <Badge className="self-start mb-3" variant="outline">
-                        {certificate.date}
-                      </Badge>
-                    )}
-                    <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{certificate.title}</h3>
-                    <p className="text-primary font-medium mb-3">{certificate.issuer}</p>
-                    <p className="text-gray-700 dark:text-gray-300 flex-grow">{certificate.description}</p>
-                    {certificate.url && (
-                      <a
-                        href={certificate.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-primary hover:underline mt-4 inline-block transition-colors duration-300 hover:text-primary/80"
+        <div className="space-y-6">
+          {ethicalResearch && (
+            <AnimateInView animation="fade-up">
+              <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm dark:border-slate-800">
+                <CardContent className="p-6 sm:p-8">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="max-w-2xl">
+                      {ethicalResearch.date && (
+                        <Badge variant="secondary" className="mb-3 rounded-full bg-primary/10 text-primary">
+                          {ethicalResearch.date}
+                        </Badge>
+                      )}
+                      <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+                        {ethicalResearch.title}
+                      </h3>
+                      <p className="mt-1 font-medium text-primary">{ethicalResearch.issuer}</p>
+                      <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                        {ethicalResearch.description}
+                      </p>
+                    </div>
+                    <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
+                      3 module certificates
+                    </span>
+                  </div>
+
+                  <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {trainingCertificates.map((certificate) => (
+                      <div
+                        key={certificate.title}
+                        className="flex min-w-0 flex-col rounded-xl border border-slate-200 p-3 dark:border-slate-700"
                       >
-                        View Certificate
-                      </a>
-                    )}
+                        <div className="flex h-40 items-center justify-center rounded-lg bg-slate-100 p-2 dark:bg-slate-900">
+                          <img
+                            src={certificate.image}
+                            alt={`${certificate.title} preview`}
+                            className="h-full w-full object-contain"
+                          />
+                        </div>
+                        <h4 className="mt-3 text-sm font-semibold text-slate-900 dark:text-white">
+                          {certificate.title}
+                        </h4>
+                        <CertificatePreviewButton
+                          title={certificate.title}
+                          issuer={ethicalResearch.issuer}
+                          date={ethicalResearch.date}
+                          description={ethicalResearch.description}
+                          image={certificate.image}
+                          buttonLabel="Preview certificate"
+                        />
+                      </div>
+                    ))}
                   </div>
                 </CardContent>
               </Card>
             </AnimateInView>
-          ))}
+          )}
 
-          {/* Certificate Images */}
-          <AnimateInView animation="fade-up" delay={certificatesData.length * 100}>
-            <Card className="h-full transition-all duration-300 hover:shadow-lg hover:border-primary gradient-border flex flex-col items-center justify-center">
-              <CardContent className="p-4 flex flex-col items-center">
-                <img src="/Module 1.png" alt="Module 1 Certificate" className="rounded-lg shadow-md object-contain w-full h-64 mb-4 border border-primary" />
-                <h3 className="text-lg font-semibold text-center text-gray-900 dark:text-white mb-2">Module 1 Training Certificate</h3>
-              </CardContent>
-            </Card>
-          </AnimateInView>
-          <AnimateInView animation="fade-up" delay={(certificatesData.length + 1) * 100}>
-            <Card className="h-full transition-all duration-300 hover:shadow-lg hover:border-primary gradient-border flex flex-col items-center justify-center">
-              <CardContent className="p-4 flex flex-col items-center">
-                <img src="/Module 2.png" alt="Module 2 Certificate" className="rounded-lg shadow-md object-contain w-full h-64 mb-4 border border-primary" />
-                <h3 className="text-lg font-semibold text-center text-gray-900 dark:text-white mb-2">Module 2 (2023) Certificate</h3>
-              </CardContent>
-            </Card>
-          </AnimateInView>
-          <AnimateInView animation="fade-up" delay={(certificatesData.length + 2) * 100}>
-            <Card className="h-full transition-all duration-300 hover:shadow-lg hover:border-primary gradient-border flex flex-col items-center justify-center">
-              <CardContent className="p-4 flex flex-col items-center">
-                <img src="/Module 3.png" alt="Module 3 Certificate" className="rounded-lg shadow-md object-contain w-full h-64 mb-4 border border-primary" />
-                <h3 className="text-lg font-semibold text-center text-gray-900 dark:text-white mb-2">Module 3 (2023) Certificate</h3>
-              </CardContent>
-            </Card>
-          </AnimateInView>
+          <div className="grid gap-5 md:grid-cols-2">
+            {otherAwards.map((award, index) => (
+              <AnimateInView key={award.title} animation="fade-up" delay={index * 50}>
+                <Card className="h-full overflow-hidden rounded-2xl border-slate-200 shadow-sm dark:border-slate-800">
+                  {award.image && (
+                    <div className="flex h-56 items-center justify-center bg-slate-100 p-3 dark:bg-slate-900">
+                      <img
+                        src={award.image}
+                        alt={`${award.title} certificate`}
+                        className="h-full w-full object-contain"
+                      />
+                    </div>
+                  )}
+                  <CardContent className="p-6">
+                    {award.date && (
+                      <Badge variant="secondary" className="mb-3 rounded-full bg-primary/10 text-primary">
+                        {award.date}
+                      </Badge>
+                    )}
+                    <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{award.title}</h3>
+                    <p className="mt-1 font-medium text-primary">{award.issuer}</p>
+                    <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                      {award.description}
+                    </p>
+                    <CertificatePreviewButton
+                      title={award.title}
+                      issuer={award.issuer}
+                      date={award.date}
+                      description={award.description}
+                      image={award.image}
+                      buttonLabel={award.title.includes("Award") ? "Preview award" : "Preview certificate"}
+                    />
+                  </CardContent>
+                </Card>
+              </AnimateInView>
+            ))}
+
+            {acmAwards.length > 0 && (
+              <AnimateInView animation="fade-up" className="md:col-span-2">
+                <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm dark:border-slate-800">
+                  <CardContent className="p-6 sm:p-8">
+                    <h3 className="text-xl font-semibold text-slate-900 dark:text-white">
+                      NSU ACM Student Chapter
+                    </h3>
+                    <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+                      Two recognitions from the same organization.
+                    </p>
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                      {acmAwards.map((award) => (
+                        <div
+                          key={award.title}
+                          className="rounded-xl border border-slate-200 bg-slate-50 p-5 dark:border-slate-700 dark:bg-slate-900"
+                        >
+                          {award.date && (
+                            <Badge variant="secondary" className="mb-3 rounded-full bg-primary/10 text-primary">
+                              {award.date}
+                            </Badge>
+                          )}
+                          <h4 className="font-semibold text-slate-900 dark:text-white">{award.title}</h4>
+                          <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                            {award.description}
+                          </p>
+                          <CertificatePreviewButton
+                            title={award.title}
+                            issuer={award.issuer}
+                            date={award.date}
+                            description={award.description}
+                            image={award.image}
+                            buttonLabel="Preview award"
+                          />
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </AnimateInView>
+            )}
+          </div>
         </div>
       </div>
     </section>

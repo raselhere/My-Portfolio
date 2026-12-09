@@ -6,22 +6,22 @@ const Footer = () => {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="bg-gray-900 text-white py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <footer className="bg-slate-950 py-12 text-white">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr]">
           <div>
-            <h3 className="text-xl font-bold mb-4">Rasel Ahmed Raju</h3>
-            <p className="text-gray-300 mb-4">
+            <h2 className="text-lg font-semibold tracking-tight">Rasel Ahmed Raju</h2>
+            <p className="mt-3 max-w-sm text-sm leading-6 text-slate-400">
               Operations analyst with a background in machine learning and full-stack development.
             </p>
-            <div className="flex space-x-4">
+            <div className="mt-5 flex items-center gap-4">
               {profileData.socialLinks.map((link) => (
                 <a
                   key={link.platform}
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-gray-300 hover:text-white transition-colors"
+                  className="text-slate-400 transition-colors hover:text-white"
                   aria-label={link.platform}
                 >
                   {link.platform === "LinkedIn" ? <Linkedin className="h-5 w-5" /> : <Github className="h-5 w-5" />}
@@ -29,7 +29,7 @@ const Footer = () => {
               ))}
               <a
                 href={`mailto:${profileData.email}`}
-                className="text-gray-300 hover:text-white transition-colors"
+                className="text-slate-400 transition-colors hover:text-white"
                 aria-label="Email"
               >
                 <Mail className="h-5 w-5" />
@@ -38,82 +38,38 @@ const Footer = () => {
           </div>
 
           <div>
-            <h3 className="text-xl font-bold mb-4">Quick Links</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="#home" className="text-gray-300 hover:text-white transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="#about" className="text-gray-300 hover:text-white transition-colors">
-                  About
-                </Link>
-              </li>
-              <li>
-                <Link href="#experience" className="text-gray-300 hover:text-white transition-colors">
-                  Experience
-                </Link>
-              </li>
-              <li>
-                <Link href="#education" className="text-gray-300 hover:text-white transition-colors">
-                  Education
-                </Link>
-              </li>
-              <li>
-                <Link href="#projects" className="text-gray-300 hover:text-white transition-colors">
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link href="#publications" className="text-gray-300 hover:text-white transition-colors">
-                  Publications
-                </Link>
-              </li>
-              <li>
-                <Link href="#contact" className="text-gray-300 hover:text-white transition-colors">
-                  Contact
-                </Link>
-              </li>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-300">Explore</h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
+              {[
+                ["Experience", "#experience"],
+                ["Skills", "#skills"],
+                ["Publication", "#publications"],
+                ["Education", "#education"],
+                ["Projects", "#projects"],
+                ["Certificates & awards", "#certificates"],
+              ].map(([label, href]) => (
+                <li key={href}>
+                  <Link href={href} className="transition-colors hover:text-white">
+                    {label}
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
           <div>
-            <h3 className="text-xl font-bold mb-4">Contact</h3>
-            <ul className="space-y-2">
-              <li className="flex items-center text-gray-300">
-                <Mail className="h-5 w-5 mr-2" />
-                <a href={`mailto:${profileData.email}`} className="hover:text-white transition-colors">
-                  {profileData.email}
-                </a>
-              </li>
-              <li className="flex items-center text-gray-300">
-                <Linkedin className="h-5 w-5 mr-2" />
-                <a
-                  href={profileData.socialLinks[0].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  LinkedIn
-                </a>
-              </li>
-              <li className="flex items-center text-gray-300">
-                <Github className="h-5 w-5 mr-2" />
-                <a
-                  href={profileData.socialLinks[1].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  GitHub
-                </a>
-              </li>
-            </ul>
+            <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-300">Contact</h3>
+            <a
+              href={`mailto:${profileData.email}`}
+              className="mt-4 inline-block break-all text-sm text-slate-400 transition-colors hover:text-white"
+            >
+              {profileData.email}
+            </a>
+            <p className="mt-2 text-sm text-slate-400">{profileData.location}</p>
           </div>
         </div>
 
-        <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
+        <div className="mt-10 border-t border-slate-800 pt-6 text-sm text-slate-500">
           <p>&copy; {currentYear} Rasel Ahmed Raju. All rights reserved.</p>
         </div>
       </div>

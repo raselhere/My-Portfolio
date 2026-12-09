@@ -43,44 +43,45 @@ const Navbar = () => {
   }
 
   const navLinks = [
-    { name: "Home", href: "#home" },
     { name: "About", href: "#about" },
     { name: "Experience", href: "#experience" },
     { name: "Skills", href: "#skills" },
+    { name: "Publications", href: "#publications" },
     { name: "Education", href: "#education" },
     { name: "Projects", href: "#projects" },
-    { name: "Publications", href: "#publications" },
-    { name: "Contact", href: "#contact" },
+    { name: "Awards", href: "#certificates" },
   ]
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        scrolled ? "bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-md" : "bg-transparent"
+      className={`fixed z-50 w-full border-b transition-all duration-300 ${
+        scrolled
+          ? "border-slate-200 bg-white/95 shadow-sm backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95"
+          : "border-transparent bg-white/90 backdrop-blur-md dark:bg-slate-950/90"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16 items-center">
-          <div className="flex-shrink-0 font-bold text-xl">
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="flex h-[4.5rem] items-center justify-between">
+          <div className="shrink-0 text-sm font-semibold tracking-tight sm:text-base">
             <Link
               href="/"
-              className="text-gray-900 dark:text-white transition-colors duration-300 hover:text-primary dark:hover:text-primary"
+              className="text-slate-900 transition-colors hover:text-primary dark:text-white"
             >
-              Rasel Ahmed Raju
+              <span className="sm:hidden">Rasel Raju</span>
+              <span className="hidden sm:inline">Rasel Ahmed Raju</span>
             </Link>
           </div>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:block">
-            <div className="ml-10 flex items-center space-x-4">
+          <div className="hidden items-center gap-1 xl:flex">
+            <div className="flex items-center gap-1">
               {navLinks.map((link) => (
                 <Link
                   key={link.name}
                   href={link.href}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
+                  className={`rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
                     activeSection === link.href.substring(1)
-                      ? "text-primary font-semibold"
-                      : "text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+                      ? "bg-primary/10 text-primary"
+                      : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                   }`}
                 >
                   {link.name}
@@ -88,17 +89,20 @@ const Navbar = () => {
               ))}
               <ThemeToggle />
             </div>
+            <Button asChild size="sm" className="ml-2 rounded-full bg-primary text-white hover:bg-primary/90">
+              <Link href="#contact">Contact</Link>
+            </Button>
           </div>
 
-          {/* Mobile Navigation Button */}
-          <div className="flex md:hidden items-center space-x-2">
+          <div className="flex items-center gap-2 xl:hidden">
             <ThemeToggle />
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleMenu}
               aria-label="Toggle menu"
-              className="transition-transform duration-300 hover:scale-110"
+              aria-expanded={isOpen}
+              aria-controls="mobile-navigation"
             >
               {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </Button>
@@ -108,25 +112,33 @@ const Navbar = () => {
 
       {/* Mobile Navigation Menu */}
       <div
-        className={`md:hidden bg-white dark:bg-gray-900 shadow-lg overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? "max-h-96" : "max-h-0"
+        id="mobile-navigation"
+        className={`overflow-hidden border-t border-slate-200 bg-white transition-all duration-300 ease-in-out dark:border-slate-800 dark:bg-slate-950 xl:hidden ${
+          isOpen ? "max-h-[30rem]" : "max-h-0 border-t-0"
         }`}
       >
-        <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <div className="space-y-1 px-5 py-3 sm:px-8">
           {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className={`block px-3 py-2 rounded-md text-base font-medium transition-colors duration-300 ${
+              className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
                 activeSection === link.href.substring(1)
-                  ? "text-primary font-semibold"
-                  : "text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+                  ? "bg-primary/10 text-primary"
+                  : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
               }`}
               onClick={() => setIsOpen(false)}
             >
               {link.name}
             </Link>
           ))}
+          <Link
+            href="#contact"
+            className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-primary"
+            onClick={() => setIsOpen(false)}
+          >
+            Contact
+          </Link>
         </div>
       </div>
     </nav>

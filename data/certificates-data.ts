@@ -14,7 +14,6 @@ export const certificatesData: CertificateData[] = [
     date: "December, 2023",
     description:
       "Certification in ethical research methodologies in collaboration with University of Hong Kong and Swiss National Science Foundation.",
-    url: "https://example.com/certificates/ethical-research",
   },
   {
     title: "Best Member Award of Fall 2022",
@@ -22,7 +21,6 @@ export const certificatesData: CertificateData[] = [
     date: "November, 2022",
     description:
       "Recognized as the best member of the NSU ACM Student Chapter for outstanding contributions and leadership.",
-    url: "https://example.com/certificates/acm-fall-2022",
   },
   {
     title: "Best Member Award of Summer 2022",
@@ -30,6 +28,5 @@ export const certificatesData: CertificateData[] = [
     date: "July, 2022",
     description:
       "Awarded for exceptional performance and contributions to the NSU ACM Student Chapter activities and events.",
-    url: "https://example.com/certificates/acm-summer-2022",
   },
 ]
