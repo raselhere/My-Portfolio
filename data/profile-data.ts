@@ -3,7 +3,7 @@ import type { ProfileData } from "@/types"
 export const profileData: ProfileData = {
   name: "Rasel Ahmed Raju",
   title: "Operations Analyst | Machine Learning & Full-Stack Developer",
-  email: "raselahmed.queries@gmail.com",
+  email: "raselraju.queries@gmail.com",
   phone: "+880 1796-351793",
   location: "Dhaka, Bangladesh",
   about:
