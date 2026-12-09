@@ -41,12 +41,13 @@ const Footer = () => {
             <h3 className="text-sm font-semibold uppercase tracking-wider text-slate-300">Explore</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-slate-400">
               {[
-                ["Experience", "#experience"],
-                ["Skills", "#skills"],
-                ["Publication", "#publications"],
-                ["Education", "#education"],
-                ["Projects", "#projects"],
-                ["Certificates & awards", "#certificates"],
+                ["Experience", "/#experience"],
+                ["Skills", "/#skills"],
+                ["Publication", "/#publications"],
+                ["Education", "/#education"],
+                ["Projects", "/#projects"],
+                ["Certificates & awards", "/#certificates"],
+                ["Blog", "/blog"],
               ].map(([label, href]) => (
                 <li key={href}>
                   <Link href={href} className="transition-colors hover:text-white">

@@ -68,3 +68,19 @@ export interface PublicationData {
   description: string
   venue?: string
 }
+
+export interface BlogPostData {
+  slug: string
+  title: string
+  date?: string
+  location?: string
+  category: string
+  excerpt: string
+  coverImage: string
+  coverImageAlt: string
+  content: string[]
+  gallery?: {
+    src: string
+    alt: string
+  }[]
+}
