@@ -1,3 +1,4 @@
+import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import { skillsData } from "@/data/skills-data"
 import AnimateInView from "./animate-in-view"
@@ -21,24 +22,9 @@ const Skills = () => {
                 <CardContent className="p-6">
                   <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-4">{category.category}</h3>
                   <p className="text-gray-700 dark:text-gray-300 mb-4">{category.description}</p>
-                  <div className="space-y-3">
+                  <div className="flex flex-wrap gap-2">
                     {category.skills.map((skill, i) => (
-                      <div key={i}>
-                        <div className="flex justify-between mb-1">
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{skill.name}</span>
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{skill.level}%</span>
-                        </div>
-                        <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2 overflow-hidden">
-                          <div
-                            className="h-2 rounded-full transition-all duration-1000 ease-out gradient-bg"
-                            style={{
-                              width: `${skill.level}%`,
-                              transform: "translateX(-100%)",
-                              animation: "slideRight 1.5s forwards",
-                            }}
-                          ></div>
-                        </div>
-                      </div>
+                      <Badge key={i} variant="secondary">{skill}</Badge>
                     ))}
                   </div>
                 </CardContent>

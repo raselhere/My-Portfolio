@@ -54,7 +54,7 @@ const Contact = () => {
         subject: formData.subject,
         message: formData.message,
         to_name: 'Rasel Ahmed Raju',
-        to_email: 'raselraju.queries@gmail.com',
+        to_email: profileData.email,
         reply_to: formData.email,
       }
 

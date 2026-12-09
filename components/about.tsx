@@ -1,6 +1,6 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { profileData } from "@/data/profile-data"
-import { ExternalLink, Facebook, Github, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react"
+import { Github, Linkedin, Mail, MapPin, Phone } from "lucide-react"
 import Image from "next/image"
 import AnimateInView from "./animate-in-view"
 
@@ -71,51 +71,18 @@ const About = () => {
                   <CardContent className="p-6">
                     <h3 className="font-medium text-gray-900 dark:text-white mb-4">Social Profiles</h3>
                     <div className="flex flex-wrap gap-4">
-                      <a
-                        href={profileData.socialLinks[0].url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors duration-300"
-                        aria-label="LinkedIn"
-                      >
-                        <Linkedin className="h-6 w-6" />
-                      </a>
-                      <a
-                        href={profileData.socialLinks[1].url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors duration-300"
-                        aria-label="GitHub"
-                      >
-                        <Github className="h-6 w-6" />
-                      </a>
-                      <a
-                        href={profileData.socialLinks[2].url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors duration-300"
-                        aria-label="Kaggle"
-                      >
-                        <ExternalLink className="h-6 w-6" />
-                      </a>
-                      <a
-                        href={profileData.socialLinks[3].url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors duration-300"
-                        aria-label="Facebook"
-                      >
-                        <Facebook className="h-6 w-6" />
-                      </a>
-                      <a
-                        href={profileData.socialLinks[4].url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors duration-300"
-                        aria-label="Instagram"
-                      >
-                        <Instagram className="h-6 w-6" />
-                      </a>
+                      {profileData.socialLinks.map((link) => (
+                        <a
+                          key={link.platform}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-gray-700 hover:text-primary dark:text-gray-300 dark:hover:text-primary transition-colors duration-300"
+                          aria-label={link.platform}
+                        >
+                          {link.platform === "LinkedIn" ? <Linkedin className="h-6 w-6" /> : <Github className="h-6 w-6" />}
+                        </a>
+                      ))}
                     </div>
                   </CardContent>
                 </Card>

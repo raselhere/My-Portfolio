@@ -8,9 +8,9 @@ import ScrollProgress from "@/components/scroll-progress"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Rasel Ahmed Raju | Web Developer & AI Engineer",
+  title: "Rasel Ahmed Raju | Operations Analyst, ML & Full-Stack Developer",
   description:
-    "Professional portfolio of Rasel Ahmed Raju, a Web Developer and AI Engineer specializing in Full Stack Development and Machine Learning.",
+    "Portfolio of Rasel Ahmed Raju, Computer Science graduate focused on machine learning, full-stack development, and research.",
     generator: 'v0.dev'
 }
 

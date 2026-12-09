@@ -11,11 +11,10 @@ const Hero = () => {
           <AnimateInView animation="fade-right" className="w-full md:w-1/2 space-y-6">
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white">
               <span className="block">Hi, I&apos;m Rasel</span>
-              <span className="block mt-2 gradient-text">Web Developer & AI Engineer</span>
+              <span className="block mt-2 gradient-text">Operations Analyst | ML & Full-Stack Developer</span>
             </h1>
             <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl">
-              Specializing in Full Stack Development and Machine Learning AI Models with a passion for creating innovative digital
-              solutions.
+              Computer Science graduate building practical web applications and machine-learning solutions.
             </p>
             <div className="flex flex-wrap gap-4 pt-4">
               <Button
@@ -32,6 +31,14 @@ const Hero = () => {
                 className="rounded-full transition-all duration-300 hover:bg-primary/10 gradient-border"
               >
                 <Link href="#experience">View Experience</Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="rounded-full transition-all duration-300 hover:bg-primary/10 gradient-border"
+              >
+                <a href="/Rasel-Ahmed-Raju-CV.pdf" download>Download CV</a>
               </Button>
             </div>
           </AnimateInView>

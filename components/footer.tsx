@@ -1,5 +1,5 @@
 import { profileData } from "@/data/profile-data"
-import { ExternalLink, Facebook, Github, Instagram, Linkedin, Mail } from "lucide-react"
+import { Github, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
 
 const Footer = () => {
@@ -12,60 +12,27 @@ const Footer = () => {
           <div>
             <h3 className="text-xl font-bold mb-4">Rasel Ahmed Raju</h3>
             <p className="text-gray-300 mb-4">
-              Web Developer & AI Engineer specializing in creating innovative digital solutions.
+              Operations analyst with a background in machine learning and full-stack development.
             </p>
             <div className="flex space-x-4">
-              <a
-                href={profileData.socialLinks[0].url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-5 w-5" />
-              </a>
-              <a
-                href={profileData.socialLinks[1].url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="GitHub"
-              >
-                <Github className="h-5 w-5" />
-              </a>
+              {profileData.socialLinks.map((link) => (
+                <a
+                  key={link.platform}
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-gray-300 hover:text-white transition-colors"
+                  aria-label={link.platform}
+                >
+                  {link.platform === "LinkedIn" ? <Linkedin className="h-5 w-5" /> : <Github className="h-5 w-5" />}
+                </a>
+              ))}
               <a
                 href={`mailto:${profileData.email}`}
                 className="text-gray-300 hover:text-white transition-colors"
                 aria-label="Email"
               >
                 <Mail className="h-5 w-5" />
-              </a>
-              <a
-                href={profileData.socialLinks[2].url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="Kaggle"
-              >
-                <ExternalLink className="h-5 w-5" />
-              </a>
-              <a
-                href={profileData.socialLinks[3].url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="Facebook"
-              >
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a
-                href={profileData.socialLinks[4].url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-gray-300 hover:text-white transition-colors"
-                aria-label="Instagram"
-              >
-                <Instagram className="h-5 w-5" />
               </a>
             </div>
           </div>
@@ -89,13 +56,18 @@ const Footer = () => {
                 </Link>
               </li>
               <li>
-                <Link href="#skills" className="text-gray-300 hover:text-white transition-colors">
-                  Skills
+                <Link href="#education" className="text-gray-300 hover:text-white transition-colors">
+                  Education
                 </Link>
               </li>
               <li>
                 <Link href="#projects" className="text-gray-300 hover:text-white transition-colors">
                   Projects
+                </Link>
+              </li>
+              <li>
+                <Link href="#publications" className="text-gray-300 hover:text-white transition-colors">
+                  Publications
                 </Link>
               </li>
               <li>
@@ -135,28 +107,6 @@ const Footer = () => {
                   className="hover:text-white transition-colors"
                 >
                   GitHub
-                </a>
-              </li>
-              <li className="flex items-center text-gray-300">
-                <Facebook className="h-5 w-5 mr-2" />
-                <a
-                  href={profileData.socialLinks[3].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  Facebook
-                </a>
-              </li>
-              <li className="flex items-center text-gray-300">
-                <Instagram className="h-5 w-5 mr-2" />
-                <a
-                  href={profileData.socialLinks[4].url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white transition-colors"
-                >
-                  Instagram
                 </a>
               </li>
             </ul>

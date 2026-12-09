@@ -40,10 +40,7 @@ export interface EducationData {
 export interface SkillCategory {
   category: string
   description: string
-  skills: {
-    name: string
-    level: number
-  }[]
+  skills: string[]
 }
 
 export interface ProjectData {
@@ -61,4 +58,12 @@ export interface CertificateData {
   date: string
   description: string
   url?: string
+}
+
+export interface PublicationData {
+  title: string
+  status: string
+  authors: string
+  description: string
+  venue?: string
 }
