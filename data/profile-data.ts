@@ -2,12 +2,12 @@ import type { ProfileData } from "@/types"
 
 export const profileData: ProfileData = {
   name: "Rasel Ahmed Raju",
-  title: "Full Stack Developer & AI Engineer",
-  email: "raselraju.queries@gmail.com",
-  phone: "01796351793",
-  location: "Bangladesh",
+  title: "Operations Analyst | Machine Learning & Full-Stack Developer",
+  email: "raselahmed.queries@gmail.com",
+  phone: "+880 1796-351793",
+  location: "Dhaka, Bangladesh",
   about:
-    "I am a passionate Web Developer and AI Engineer with expertise in Full Stack Development and Machine Learning. Currently pursuing my B.Sc. in Computer Science & Engineering with a focus on Artificial Intelligence at North South University. I have experience working on various projects, from dynamic web applications to AI integration systems, and have successfully managed social media presence for multiple brands.",
+    "I am a Computer Science and Engineering graduate from North South University, with a major in Machine Learning (AI). My experience spans machine-learning research and development, full-stack web applications, research assistance, and operations analysis. I enjoy building practical, data-informed solutions and collaborating across technical and business teams.",
   socialLinks: [
     {
       platform: "LinkedIn",
@@ -18,21 +18,6 @@ export const profileData: ProfileData = {
       platform: "GitHub",
       url: "https://github.com/raselhere",
       username: "raselhere",
-    },
-    {
-      platform: "Kaggle",
-      url: "https://www.kaggle.com/raselahmed007",
-      username: "raselahmed007",
-    },
-    {
-      platform: "Facebook",
-      url: "https://www.facebook.com/share/19QbKBjNsp/?mibextid=wwXIfr",
-      username: "Rasel Ahmed",
-    },
-    {
-      platform: "Instagram",
-      url: "https://www.instagram.com/aasel.rhmed?igsh=MTkwcnlqbDN0NGVpeA==",
-      username: "aasel.rhmed",
     },
   ],
 }

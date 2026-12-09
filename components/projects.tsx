@@ -7,77 +7,59 @@ import AnimateInView from "./animate-in-view"
 
 const Projects = () => {
   return (
-    <section
-      id="projects"
-      className="py-16 md:py-24 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900 dark:to-gray-800"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimateInView className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold gradient-text">Projects</h2>
-          <div className="mt-2 h-1 w-20 gradient-bg mx-auto"></div>
-          <p className="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
-            A selection of my recent work and research projects
+    <section id="projects" className="bg-slate-50 py-20 dark:bg-slate-950 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <AnimateInView className="mb-12 max-w-2xl">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">Selected work</p>
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+            Projects
+          </h2>
+          <p className="mt-4 leading-7 text-slate-600 dark:text-slate-300">
+            Applied work across machine learning, computer vision, and full-stack development.
           </p>
         </AnimateInView>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projectsData.map((project, index) => (
-            <AnimateInView key={index} animation="fade-up" delay={index * 100}>
-              <Card className="h-full flex flex-col transition-all duration-300 hover:shadow-lg hover:translate-y-[-4px] gradient-border">
-                <div className="h-48 bg-gray-200 dark:bg-gray-800 relative overflow-hidden">
-                  <div className="absolute inset-0 flex items-center justify-center text-gray-500 dark:text-gray-400 transition-transform duration-500 group-hover:scale-110">
-                    {project.image ? (
-                      <img
-                        src={project.image || "/placeholder.svg?height=200&width=400"}
-                        alt={project.title}
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-purple-100 to-pink-100 dark:from-purple-900 dark:to-pink-900">
-                        <span className="text-lg font-medium">{project.title.split(" ")[0]}</span>
-                      </div>
-                    )}
-                  </div>
-                </div>
-                <CardContent className="p-6 flex-grow">
-                  <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{project.title}</h3>
-                  <p className="text-gray-700 dark:text-gray-300 mb-4 line-clamp-3">{project.description}</p>
-                  <div className="flex flex-wrap gap-2 mt-auto">
-                    {project.technologies.map((tech, i) => (
+            <AnimateInView key={project.title} animation="fade-up" delay={index * 75}>
+              <Card className="flex h-full flex-col rounded-2xl border-slate-200 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800">
+                <CardContent className="flex flex-1 flex-col p-6 sm:p-7">
+                  <div className="mb-5 h-1 w-12 rounded-full bg-primary" />
+                  <h3 className="text-lg font-semibold leading-snug text-slate-900 dark:text-white">
+                    {project.title}
+                  </h3>
+                  <p className="mt-3 flex-1 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                    {project.description}
+                  </p>
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {project.technologies.map((technology) => (
                       <Badge
-                        key={i}
+                        key={technology}
                         variant="secondary"
-                        className="transition-all duration-300 hover:bg-primary/20 bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 text-gray-800 dark:text-gray-200"
+                        className="rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
                       >
-                        {tech}
+                        {technology}
                       </Badge>
                     ))}
                   </div>
                 </CardContent>
-                <CardFooter className="px-6 py-4 border-t bg-gray-50 dark:bg-gray-800/50">
-                  <div className="flex space-x-2">
-                    {project.github && (
-                      <Button
-                        asChild
-                        variant="outline"
-                        size="sm"
-                        className="transition-all duration-300 hover:bg-gray-100 dark:hover:bg-gray-700 gradient-border"
-                      >
-                        <a href={project.github} target="_blank" rel="noopener noreferrer">
-                          <Github className="h-4 w-4 mr-2" />
-                          Code
-                        </a>
-                      </Button>
-                    )}
-                    {project.demo && (
-                      <Button asChild size="sm" className="transition-all duration-300 hover:scale-105 gradient-bg">
-                        <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="h-4 w-4 mr-2" />
-                          Demo
-                        </a>
-                      </Button>
-                    )}
-                  </div>
+                <CardFooter className="gap-2 border-t border-slate-200 px-6 py-4 dark:border-slate-800 sm:px-7">
+                  {project.github && (
+                    <Button asChild size="sm" variant="outline" className="rounded-full">
+                      <a href={project.github} target="_blank" rel="noopener noreferrer">
+                        <Github className="mr-2 h-4 w-4" />
+                        Code
+                      </a>
+                    </Button>
+                  )}
+                  {project.demo && (
+                    <Button asChild size="sm" className="rounded-full bg-primary text-white hover:bg-primary/90">
+                      <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                        <ExternalLink className="mr-2 h-4 w-4" />
+                        Live demo
+                      </a>
+                    </Button>
+                  )}
                 </CardFooter>
               </Card>
             </AnimateInView>

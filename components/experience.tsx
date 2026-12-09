@@ -1,66 +1,60 @@
 import { Badge } from "@/components/ui/badge"
-import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Card, CardContent } from "@/components/ui/card"
 import { experienceData } from "@/data/experience-data"
 import AnimateInView from "./animate-in-view"
 
 const Experience = () => {
   return (
-    <section
-      id="experience"
-      className="py-16 md:py-24 bg-gradient-to-b from-white to-gray-50 dark:from-gray-800 dark:to-gray-900"
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimateInView className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold gradient-text">Professional Experience</h2>
-          <div className="mt-2 h-1 w-20 gradient-bg mx-auto"></div>
+    <section id="experience" className="bg-slate-50 py-20 dark:bg-slate-950 sm:py-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <AnimateInView className="mb-12">
+          <p className="mb-3 text-sm font-semibold uppercase tracking-[0.18em] text-primary">Career</p>
+          <h2 className="text-3xl font-semibold tracking-tight text-slate-950 dark:text-white sm:text-4xl">
+            Professional experience
+          </h2>
         </AnimateInView>
 
-        <div className="space-y-8">
+        <div className="space-y-5">
           {experienceData.map((experience, index) => (
-            <AnimateInView key={index} animation="fade-up" delay={index * 100}>
-              <Card className="overflow-hidden border-l-4 border-primary transition-all duration-300 hover:shadow-lg gradient-border">
-                <div className="md:grid md:grid-cols-4 md:gap-4">
-                  <CardHeader className="md:col-span-1 pb-0 md:pb-6">
-                    <div className="space-y-1">
-                      <Badge variant="outline" className="text-sm font-normal">
-                        {experience.period}
-                      </Badge>
-                      <h3 className="text-lg font-semibold text-gray-900 dark:text-white">{experience.company}</h3>
-                      <p className="text-sm text-gray-500 dark:text-gray-400">{experience.location}</p>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="md:col-span-3 pt-4 md:pt-6">
-                    <div className="space-y-4">
-                      <div>
-                        <h4 className="text-xl font-medium text-gray-900 dark:text-white">{experience.title}</h4>
-                        <p className="mt-2 text-gray-700 dark:text-gray-300">{experience.description}</p>
+            <AnimateInView key={experience.company} animation="fade-up" delay={index * 75}>
+              <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800">
+                <CardContent className="grid gap-5 p-6 sm:p-7 md:grid-cols-[220px_minmax(0,1fr)]">
+                  <div>
+                    <Badge variant="secondary" className="mb-3 rounded-full bg-primary/10 text-primary">
+                      {experience.period}
+                    </Badge>
+                    <h3 className="font-semibold text-slate-900 dark:text-white">{experience.company}</h3>
+                    <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{experience.location}</p>
+                  </div>
+
+                  <div className="border-t border-slate-200 pt-5 dark:border-slate-700 md:border-l md:border-t-0 md:pl-7 md:pt-0">
+                    <h4 className="text-lg font-semibold text-slate-900 dark:text-white">{experience.title}</h4>
+                    <p className="mt-2 leading-7 text-slate-600 dark:text-slate-300">{experience.description}</p>
+                    {experience.achievements && (
+                      <ul className="mt-4 space-y-2 text-sm leading-6 text-slate-600 dark:text-slate-300">
+                        {experience.achievements.map((achievement) => (
+                          <li key={achievement} className="flex gap-2">
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-primary" />
+                            <span>{achievement}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    {experience.technologies && (
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {experience.technologies.map((technology) => (
+                          <Badge
+                            key={technology}
+                            variant="secondary"
+                            className="rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
+                          >
+                            {technology}
+                          </Badge>
+                        ))}
                       </div>
-                      {experience.achievements && (
-                        <div>
-                          <h5 className="text-sm font-medium text-gray-900 dark:text-white">Key Achievements:</h5>
-                          <ul className="mt-2 list-disc list-inside text-gray-700 dark:text-gray-300 space-y-1">
-                            {experience.achievements.map((achievement, i) => (
-                              <li key={i}>{achievement}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-                      {experience.technologies && (
-                        <div className="flex flex-wrap gap-2">
-                          {experience.technologies.map((tech, i) => (
-                            <Badge
-                              key={i}
-                              variant="secondary"
-                              className="transition-all duration-300 hover:bg-primary/20 bg-gradient-to-r from-purple-100 to-pink-100 dark:from-purple-900/30 dark:to-pink-900/30 text-gray-800 dark:text-gray-200"
-                            >
-                              {tech}
-                            </Badge>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </CardContent>
-                </div>
+                    )}
+                  </div>
+                </CardContent>
               </Card>
             </AnimateInView>
           ))}

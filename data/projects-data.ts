@@ -2,51 +2,27 @@ import type { ProjectData } from "@/types"
 
 export const projectsData: ProjectData[] = [
   {
-    title: "PASMA - Personalised AI-Powered Smart Medical Assistant",
+    title: "PASMA - Personalised AI-powered Smart Medical Assistant",
     description:
-      "Personalised AI-powered health care system built with Flask. Features disease detection based on symptoms, a medical admin panel with CRUD functionality, chatbot integration, role-based access, and structured JSON storage for managing patient records.",
-    technologies: ["HTML", "CSS", "JavaScript", "Flask", "Python", "AI", "Healthcare"],
+      "Built a full-stack medical assistant with RESTful APIs, machine-learning inference for disease prediction, personalized health workflows, and PostgreSQL storage for patient data and diagnostic results.",
+    technologies: ["Python", "Flask", "PostgreSQL", "HTML", "CSS", "Machine Learning"],
     github: "https://github.com/raselhere/PASMA-Personalised-AI-Powered-Smart-Medical-Assistant-",
     image: "/images/githubProject.png",
   },
   {
-    title: "Sign Language Detection",
+    title: "Sign Language Detection System",
     description:
-      "A Machine Learning approach to detect Bangla Sign Language. This project uses computer vision and machine learning techniques to recognize and interpret sign language gestures.",
-    technologies: ["Python", "Machine Learning", "Computer Vision", "TensorFlow", "OpenCV"],
+      "Developed a CNN-based hand-gesture recognition model with live video processing and real-time classification, exposed through a Flask API.",
+    technologies: ["Python", "TensorFlow", "OpenCV", "Flask", "Computer Vision"],
     github: "https://github.com/raselhere/Sign_Language_Detection",
     image: "/images/githubProject.png",
   },
   {
-    title: "Fake Photo Detection using Deep Fake",
+    title: "Deepfake Detection System",
     description:
-      "This system is capable of identifying manipulated or synthetic images, often referred to as deepfakes, that have been created using deep learning techniques.",
-    technologies: ["Python", "Deep Learning", "Computer Vision", "Image Processing", "AI"],
+      "Developed and evaluated deep-learning models for manipulated and AI-generated facial media, comparing CNN and Vision Transformer architectures on image and video data.",
+    technologies: ["Python", "PyTorch", "OpenCV", "CNN", "Vision Transformers"],
     github: "https://github.com/raselhere/Fake-Photo-Detection-using-Deep-Fake",
-    image: "/images/githubProject.png",
-  },
-  {
-    title: "Cost-Efficient Computation Framework",
-    description:
-      "Large-scale data applications in modern computing frameworks experience various memory deficiencies together with high computation times while using significant amounts of energy.",
-    technologies: ["TypeScript", "Data Processing", "Optimization", "Framework", "Energy Efficiency"],
-    github: "https://github.com/raselhere/Cost-Efficient-Computation-Framework-for-Data-Intensive-Applications",
-    image: "/images/githubProject.png",
-  },
-  {
-    title: "Need-A-Bus",
-    description:
-      "A transportation solution platform that connects users with bus services. This application helps users find and book bus services based on their requirements.",
-    technologies: ["C", "Transportation", "Booking System", "User Interface"],
-    github: "https://github.com/raselhere/Need-A-Bus",
-    image: "/images/githubProject.png",
-  },
-  {
-    title: "Jakat Management System",
-    description:
-      "A comprehensive system for managing Zakat (Islamic charity) collection and distribution. Helps track donations, beneficiaries, and distribution of funds.",
-    technologies: ["Java", "Database Management", "Financial System", "Charity Management"],
-    github: "https://github.com/raselhere/Jakat-Management-System",
     image: "/images/githubProject.png",
   },
 ]

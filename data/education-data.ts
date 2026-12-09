@@ -4,12 +4,8 @@ export const educationData: EducationData[] = [
   {
     degree: "B.Sc. in Computer Science & Engineering",
     institution: "North South University",
-    period: "Ongoing",
+    period: "July 2020 - May 2025",
     description:
-      "Major: Machine Learning(Artificial Intelligence).",
-    achievements: [
-      "Research Assistant - Human Computer Interaction, DIAL, NSU",
-      "Executive Body Member(Chapter Treasurer) - NSU ACM Student Chapter",
-    ],
+      "Major in Machine Learning (Artificial Intelligence).",
   },
 ]

@@ -17,7 +17,7 @@ export async function sendEmail(data: EmailData) {
       subject: data.subject,
       message: data.message,
       to_name: 'Rasel Ahmed Raju',
-      to_email: 'raselraju.queries@gmail.com',
+      to_email: 'raselahmed.queries@gmail.com',
       reply_to: data.email,
     }
 

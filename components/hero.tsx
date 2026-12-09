@@ -5,38 +5,49 @@ import AnimateInView from "./animate-in-view"
 
 const Hero = () => {
   return (
-    <section id="home" className="relative pt-20 md:pt-32 pb-16 md:pb-24 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
-          <AnimateInView animation="fade-right" className="w-full md:w-1/2 space-y-6">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold text-gray-900 dark:text-white">
-              <span className="block">Hi, I&apos;m Rasel</span>
-              <span className="block mt-2 gradient-text">Web Developer & AI Engineer</span>
-            </h1>
-            <p className="text-lg md:text-xl text-gray-600 dark:text-gray-300 max-w-2xl">
-              Specializing in Full Stack Development and Machine Learning AI Models with a passion for creating innovative digital
-              solutions.
+    <section id="home" className="relative overflow-hidden bg-slate-50 py-20 dark:bg-slate-950 sm:py-28 lg:py-32">
+      <div className="mx-auto max-w-7xl px-4 sm:px-8">
+        <div className="grid items-center gap-14 md:grid-cols-[1.2fr_0.8fr]">
+          <AnimateInView animation="fade-right" className="min-w-0 space-y-7">
+            <p className="max-w-full text-xs font-semibold uppercase tracking-[0.12em] text-primary sm:text-sm sm:tracking-[0.18em]">
+              Operations · Machine Learning · Full-Stack Development
             </p>
-            <div className="flex flex-wrap gap-4 pt-4">
+            <h1 className="max-w-full break-words text-4xl font-semibold leading-[1.08] tracking-tight text-slate-950 dark:text-white sm:text-6xl lg:text-7xl">
+              Rasel Ahmed Raju
+            </h1>
+            <p className="max-w-2xl text-base leading-7 text-slate-600 dark:text-slate-300 sm:text-xl sm:leading-8">
+              Computer Science graduate building practical web applications and machine-learning solutions, with hands-on experience in operations analysis.
+            </p>
+            <div className="flex flex-wrap gap-3 pt-1">
               <Button
                 asChild
                 size="lg"
-                className="rounded-full transition-all duration-300 hover:scale-105 gradient-bg"
+                className="rounded-full bg-primary px-6 text-white shadow-sm transition-all hover:bg-primary/90 hover:shadow-md"
               >
-                <Link href="#contact">Get In Touch</Link>
+                <Link href="#projects">Projects</Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
                 size="lg"
-                className="rounded-full transition-all duration-300 hover:bg-primary/10 gradient-border"
+                className="rounded-full border-slate-300 px-6 dark:border-slate-700"
               >
-                <Link href="#experience">View Experience</Link>
+                <Link href="#contact">Contact</Link>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="rounded-full border-slate-300 px-6 dark:border-slate-700"
+              >
+                <a href="/Rasel-Ahmed-Raju-CV.pdf" download>
+                  Download CV
+                </a>
               </Button>
             </div>
           </AnimateInView>
-          <AnimateInView animation="fade-left" delay={200} className="w-full md:w-1/2 flex justify-center">
-            <div className="relative w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 rounded-full overflow-hidden border-4 border-primary shadow-xl transition-all duration-500 hover:shadow-2xl hover:scale-[1.02] gradient-border">
+          <AnimateInView animation="fade-left" delay={150} className="flex min-w-0 justify-center md:justify-end">
+            <div className="relative aspect-square w-full max-w-[18rem] overflow-hidden rounded-[2rem] border-8 border-white bg-slate-200 shadow-2xl shadow-slate-900/10 dark:border-slate-800 sm:max-w-[20rem] lg:max-w-[26rem]">
               <Image
                 src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/Rasel%20Ahmed%20Raju-n7r0hysrD1mPaQYZGIodSesvtDnLX4.jpeg"
                 alt="Rasel Ahmed Raju"
@@ -48,8 +59,6 @@ const Hero = () => {
           </AnimateInView>
         </div>
       </div>
-
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-background to-transparent"></div>
     </section>
   )
 }

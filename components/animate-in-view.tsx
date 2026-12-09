@@ -65,8 +65,8 @@ export default function AnimateInView({
     const animationClasses = {
       "fade-up": "translate-y-8 opacity-0",
       "fade-down": "translate-y-[-2rem] opacity-0",
-      "fade-left": "translate-x-[-2rem] opacity-0",
-      "fade-right": "translate-x-8 opacity-0",
+      "fade-left": "translate-y-4 opacity-0",
+      "fade-right": "translate-y-4 opacity-0",
       "zoom-in": "scale-95 opacity-0",
     }
 
@@ -74,7 +74,7 @@ export default function AnimateInView({
   }
 
   return (
-    <div ref={ref} className={cn(getAnimationClasses(), className)}>
+    <div ref={ref} className={cn("min-w-0 max-w-full", getAnimationClasses(), className)}>
       {children}
     </div>
   )
