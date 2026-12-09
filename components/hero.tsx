@@ -44,6 +44,14 @@ const Hero = () => {
                   Download CV
                 </a>
               </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="rounded-full border-slate-300 px-6 dark:border-slate-700"
+              >
+                <Link href="/blog">My blog</Link>
+              </Button>
             </div>
           </AnimateInView>
           <AnimateInView animation="fade-left" delay={150} className="flex min-w-0 justify-center md:justify-end">

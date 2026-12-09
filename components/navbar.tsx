@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { Menu, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import ThemeToggle from "./theme-toggle"
@@ -10,8 +11,14 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [activeSection, setActiveSection] = useState("home")
+  const pathname = usePathname()
 
   useEffect(() => {
+    if (pathname !== "/") {
+      setActiveSection("")
+      return
+    }
+
     const handleScroll = () => {
       if (window.scrollY > 10) {
         setScrolled(true)
@@ -34,23 +41,27 @@ const Navbar = () => {
       })
     }
 
+    handleScroll()
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  }, [pathname])
 
   const toggleMenu = () => {
     setIsOpen(!isOpen)
   }
 
   const navLinks = [
-    { name: "About", href: "#about" },
-    { name: "Experience", href: "#experience" },
-    { name: "Skills", href: "#skills" },
-    { name: "Publications", href: "#publications" },
-    { name: "Education", href: "#education" },
-    { name: "Projects", href: "#projects" },
-    { name: "Awards", href: "#certificates" },
+    { name: "About", href: "/#about", section: "about" },
+    { name: "Experience", href: "/#experience", section: "experience" },
+    { name: "Skills", href: "/#skills", section: "skills" },
+    { name: "Publications", href: "/#publications", section: "publications" },
+    { name: "Education", href: "/#education", section: "education" },
+    { name: "Projects", href: "/#projects", section: "projects" },
+    { name: "Awards", href: "/#certificates", section: "certificates" },
+    { name: "Blog", href: "/blog", section: "blog" },
   ]
+  const isActive = (link: (typeof navLinks)[number]) =>
+    link.section === "blog" ? pathname === "/blog" : pathname === "/" && activeSection === link.section
 
   return (
     <nav
@@ -79,7 +90,7 @@ const Navbar = () => {
                   key={link.name}
                   href={link.href}
                   className={`rounded-lg px-2.5 py-2 text-sm font-medium transition-colors ${
-                    activeSection === link.href.substring(1)
+                    isActive(link)
                       ? "bg-primary/10 text-primary"
                       : "text-slate-600 hover:bg-slate-100 hover:text-slate-950 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                   }`}
@@ -90,7 +101,7 @@ const Navbar = () => {
               <ThemeToggle />
             </div>
             <Button asChild size="sm" className="ml-2 rounded-full bg-primary text-white hover:bg-primary/90">
-              <Link href="#contact">Contact</Link>
+              <Link href="/#contact">Contact</Link>
             </Button>
           </div>
 
@@ -123,7 +134,7 @@ const Navbar = () => {
               key={link.name}
               href={link.href}
               className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
-                activeSection === link.href.substring(1)
+                isActive(link)
                   ? "bg-primary/10 text-primary"
                   : "text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
               }`}
@@ -133,7 +144,7 @@ const Navbar = () => {
             </Link>
           ))}
           <Link
-            href="#contact"
+            href="/#contact"
             className="block rounded-lg px-3 py-2.5 text-sm font-semibold text-primary"
             onClick={() => setIsOpen(false)}
           >
