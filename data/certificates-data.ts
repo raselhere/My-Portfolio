@@ -2,6 +2,13 @@ import type { CertificateData } from "@/types"
 
 export const certificatesData: CertificateData[] = [
   {
+    title: "MVP Award",
+    issuer: "Commure Bangladesh",
+    description:
+      "Recognized for exemplary performance, dedication, and lasting impact on the team.",
+    image: "/MVP-Award-Commure.png",
+  },
+  {
     title: "Ethical Research Training",
     issuer: "University of Hong Kong and SIWF",
     date: "December, 2023",

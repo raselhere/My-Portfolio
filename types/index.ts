@@ -55,9 +55,10 @@ export interface ProjectData {
 export interface CertificateData {
   title: string
   issuer: string
-  date: string
+  date?: string
   description: string
   url?: string
+  image?: string
 }
 
 export interface PublicationData {

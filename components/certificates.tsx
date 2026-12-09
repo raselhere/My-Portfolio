@@ -21,9 +21,18 @@ const Certificates = () => {
               <Card className="h-full transition-all duration-300 hover:shadow-lg hover:border-primary gradient-border">
                 <CardContent className="p-6">
                   <div className="flex flex-col h-full">
-                    <Badge className="self-start mb-3" variant="outline">
-                      {certificate.date}
-                    </Badge>
+                    {certificate.image && (
+                      <img
+                        src={certificate.image}
+                        alt={`${certificate.title} certificate`}
+                        className="w-full h-48 object-contain rounded-lg mb-4"
+                      />
+                    )}
+                    {certificate.date && (
+                      <Badge className="self-start mb-3" variant="outline">
+                        {certificate.date}
+                      </Badge>
+                    )}
                     <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">{certificate.title}</h3>
                     <p className="text-primary font-medium mb-3">{certificate.issuer}</p>
                     <p className="text-gray-700 dark:text-gray-300 flex-grow">{certificate.description}</p>
