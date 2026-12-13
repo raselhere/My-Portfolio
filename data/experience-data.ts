@@ -4,6 +4,7 @@ export const experienceData: ExperienceData[] = [
   {
     title: "Operations Analyst",
     company: "Commure Bangladesh",
+    companyUrl: "https://www.commure.com/bangladesh",
     location: "Dhaka, Bangladesh",
     period: "February 2026 - Present",
     description:
@@ -19,6 +20,7 @@ export const experienceData: ExperienceData[] = [
   {
     title: "Virtual Assistant (Remote)",
     company: "Moveo Media",
+    companyUrl: "https://moveomedia.com/",
     location: "Baltimore, MD, USA",
     period: "July 2025 - January 2026",
     description:
@@ -33,6 +35,7 @@ export const experienceData: ExperienceData[] = [
   {
     title: "Full-Stack Web Developer",
     company: "ScholarPASS",
+    companyUrl: "https://www.scholarpass.com/home",
     location: "Dhaka, Bangladesh",
     period: "February 2025 - July 2025",
     description:
@@ -47,6 +50,7 @@ export const experienceData: ExperienceData[] = [
   {
     title: "Undergraduate Research Assistant",
     company: "DIAL Lab, HCI",
+    companyUrl: "https://sites.google.com/view/nsuhci/home?pli=1&authuser=0",
     location: "North South University",
     period: "February 2023 - February 2024",
     description:

@@ -23,7 +23,16 @@ const Experience = () => {
                     <Badge variant="secondary" className="mb-3 rounded-full bg-primary/10 text-primary">
                       {experience.period}
                     </Badge>
-                    <h3 className="font-semibold text-slate-900 dark:text-white">{experience.company}</h3>
+                    <h3 className="font-semibold">
+                      <a
+                        href={experience.companyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-slate-900 transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:text-white"
+                      >
+                        {experience.company}
+                      </a>
+                    </h3>
                     <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{experience.location}</p>
                   </div>
 
