@@ -32,7 +32,7 @@ export const experienceData: ExperienceData[] = [
   },
   {
     title: "Full-Stack Web Developer",
-    company: "Tutors Plan Ltd",
+    company: "ScholarPASS",
     location: "Dhaka, Bangladesh",
     period: "February 2025 - July 2025",
     description:
