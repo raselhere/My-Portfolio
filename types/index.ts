@@ -22,6 +22,7 @@ export interface ProfileData {
 export interface ExperienceData {
   title: string
   company: string
+  companyUrl: string
   location: string
   period: string
   description: string
