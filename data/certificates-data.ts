@@ -2,6 +2,14 @@ import type { CertificateData } from "@/types"
 
 export const certificatesData: CertificateData[] = [
   {
+    title: "Certificate of Participation — IEEE MCSoC 2026",
+    issuer: "19th IEEE International Symposium on Embedded Multicore/Many-core Systems-on-Chip",
+    date: "December 17, 2026",
+    description:
+      "Recognized for participating in MCSoC-2026, held December 14–17, 2026, at Shanghai Jiao Tong University in Shanghai.",
+    image: "/IEEE-MCSoC-2026-Certificate.png",
+  },
+  {
     title: "MVP Award",
     issuer: "Commure Bangladesh",
     description:
