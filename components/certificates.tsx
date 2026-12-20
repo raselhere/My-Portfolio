@@ -13,8 +13,12 @@ const trainingCertificates = [
 const Certificates = () => {
   const ethicalResearch = certificatesData.find((certificate) => certificate.title === "Ethical Research Training")
   const awards = certificatesData.filter((certificate) => certificate.title !== "Ethical Research Training")
+  const mcsocIssuer = "19th IEEE International Symposium on Embedded Multicore/Many-core Systems-on-Chip"
+  const mcsocCertificates = awards.filter((certificate) => certificate.issuer === mcsocIssuer)
   const acmAwards = awards.filter((award) => award.issuer === "NSU ACM Student Chapter")
-  const otherAwards = awards.filter((award) => award.issuer !== "NSU ACM Student Chapter")
+  const otherAwards = awards.filter(
+    (award) => award.issuer !== "NSU ACM Student Chapter" && award.issuer !== mcsocIssuer,
+  )
 
   return (
     <section id="certificates" className="bg-white py-20 dark:bg-slate-900 sm:py-24">
@@ -75,6 +79,53 @@ const Certificates = () => {
                           issuer={ethicalResearch.issuer}
                           date={ethicalResearch.date}
                           description={ethicalResearch.description}
+                          image={certificate.image}
+                          buttonLabel="Preview certificate"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </AnimateInView>
+          )}
+
+          {mcsocCertificates.length > 0 && (
+            <AnimateInView animation="fade-up">
+              <Card className="overflow-hidden rounded-2xl border-slate-200 shadow-sm dark:border-slate-800">
+                <CardContent className="p-5 sm:p-7">
+                  <h3 className="text-xl font-semibold text-slate-900 dark:text-white">IEEE MCSoC 2026</h3>
+                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                    Certificates for the same conference and paper.
+                  </p>
+                  <div className="mt-5 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                    {mcsocCertificates.map((certificate) => (
+                      <div
+                        key={certificate.title}
+                        className="flex min-w-0 flex-col rounded-xl border border-slate-200 p-3 dark:border-slate-700"
+                      >
+                        {certificate.image && (
+                          <div className="flex h-40 items-center justify-center rounded-lg bg-slate-100 p-2 dark:bg-slate-900">
+                            <img
+                              src={certificate.image}
+                              alt={`${certificate.title} preview`}
+                              className="h-full w-full object-contain"
+                            />
+                          </div>
+                        )}
+                        {certificate.date && (
+                          <Badge variant="secondary" className="mt-3 w-fit rounded-full bg-primary/10 text-primary">
+                            {certificate.date}
+                          </Badge>
+                        )}
+                        <h4 className="mt-2 text-sm font-semibold text-slate-900 dark:text-white">
+                          {certificate.title}
+                        </h4>
+                        <CertificatePreviewButton
+                          title={certificate.title}
+                          issuer={certificate.issuer}
+                          date={certificate.date}
+                          description={certificate.description}
                           image={certificate.image}
                           buttonLabel="Preview certificate"
                         />
